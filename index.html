@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzaria oliveiras</title>
+<meta name="description" content="Pizzaria oliveiras — Pizzaria — em Labienópolis, Garça — nota 4,4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6ede0%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%23241a15%22%3EPO%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f6ede0; --fg:#241a15; --muted:#6e584a; --line:#dccbb2; --wine:#5a1d1d; --gold:#b08a3e; --display:'Fraunces', Georgia, serif; --body:'Karla', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.6rem;color:var(--wine)}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.95rem}
+.hero{padding:0 0 64px}
+.hero-photo,.hero-fallback{margin-top:32px;border-radius:6px;height:60vh;min-height:380px;background:#dccbb2;overflow:hidden;position:relative}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:8rem;color:var(--wine)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.eyebrow{display:inline-block;font-family:var(--display);font-style:italic;color:var(--gold);font-size:1rem;margin-bottom:8px}
+h1{font-family:var(--display);font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1;margin:24px 0 22px;color:var(--wine);max-width:18ch}
+.name-long{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.intro{font-size:1.2rem;color:var(--muted);max-width:48ch;margin:0 0 28px;font-family:var(--display);font-style:italic}
+.btn{display:inline-block;padding:14px 26px;background:var(--wine);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem;letter-spacing:.03em}
+.proof{margin-top:18px;color:var(--gold);font-family:var(--display);font-style:italic}
+.proof strong{color:var(--wine);font-weight:700}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;color:var(--wine);font-style:italic}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.services li{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--wine)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.steps li .num{display:inline-block;background:var(--gold);color:#fff;width:36px;height:36px;border-radius:50%;text-align:center;line-height:36px;font-family:var(--display);margin-bottom:10px;font-size:1.2rem}
+.reviews{columns:3;column-gap:18px}
+.review{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px;break-inside:avoid;margin:0 0 18px}
+@media (max-width:1000px){.reviews{columns:2}}
+@media (max-width:640px){.reviews{columns:1}}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line;font-family:var(--display);font-style:italic}
+.hours{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today th{color:var(--wine);font-weight:700}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.15rem;color:var(--wine)}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--wine);color:#fff;border-top:none}
+.cta h2{font-family:var(--display);color:#fff;font-style:italic}
+.cta .btn{background:var(--gold);color:#fff}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f6ede0;
+  --g-ink: #241a15;
+  --g-muted: color-mix(in srgb, #241a15 50%, #f6ede0);
+  --g-line: color-mix(in srgb, #241a15 12%, #f6ede0);
+  --g-card: color-mix(in srgb, #f6ede0 70%, #241a15 4%);
+  --sans: 'Fraunces', 'Karla', system-ui, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Pizzaria oliveiras</div><nav><a href="#sobre">Sobre</a><a href="#casa">A casa</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <span class="eyebrow">Restaurante · Labienópolis, Garça</span>
+  <h1 class="">Pizzaria oliveiras: a cozinha que vira conversa</h1>
+  <p class="intro">Em Labienópolis, Garça, comemos o que e feito no dia, com calma.</p>
+  <a href="#contato" class="btn">Reservar mesa</a>
+  <p class="proof"><strong>4,4</strong> com 49 avaliacoes no Google</p>
+  <div><img class="hero-photo" src="assets/foto-1.jpg" alt="Pizzaria oliveiras" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>A casa</h2><p class="intro">Em Labienópolis, Garça, comemos o que e feito no dia, com calma.</p></section>
+
+<section id="casa"><h2>A casa</h2><ul class="services"><li><strong>Almoco</strong><span>Prato do dia e executivo, com opcoes.</span></li><li><strong>Jantar</strong><span>Carta atualizada pela cozinha.</span></li><li><strong>Eventos</strong><span>Reserva para grupos pequenos e medios.</span></li><li><strong>Menu degustacao</strong><span>Sequencia da casa, sob agendamento.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Reserva</strong><div>Por WhatsApp ou telefone.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Chegada</strong><div>Mesa pronta, sem espera.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Volta</strong><div>A cozinha lembra o que voce gosta.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">R</span><div><strong>Rosilene</strong><span class="when">5 meses atrás</span><span class="rating" aria-label="3 estrelas">★★★☆☆</span></div></div>
+      <blockquote>O ambiente é muito bonito e aconchegante, e o atendimento é muito bom. Os garçons são atenciosos.<br><br>Fui ao rodízio de pizza em uma quarta. As porções de queijo, cebola e batata estavam gostosas, e as pizzas eram bem recheadas e saborosas.<br><br>No meu ponto de vista, quando as bordas vinham maiores, o miolo da borda estava um pouco cru. Isso não atrapalhou o sabor do restante da pizza, mas foi algo que percebi.<br><br>Das pizzas doces, experimentei uma de cada sabor. Elas demoravam bastante para passar e, quando decidi repetir apenas a de brigadeiro, ela já havia acabado antes das 22h, então não consegui repetir.<br><br>No demais, gostei da experiência e indicaria o local.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">FM</span><div><strong>Flavia Mancuzo Gioppo</strong><span class="when">5 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Adorei a experiência completa. Com certeza vou voltar e super recomendo para quem quer comer uma pizza de alta qualidade em um ambiente impecável!<br>Estrela da Noite: A pizza é simplesmente maravilhosa! Massa no ponto certo, recheio generoso e ingredientes de muita qualidade.<br>​Atendimento: A recepção foi ótima do início ao fim. Equipe atenciosa, educada e muito ágil.O local é novíssimo, super moderno, extremamente limpo e com um ambiente muito agradável e sofisticado. Dá gosto de ficar no espaço.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">DP</span><div><strong>Daniela Pessoa</strong><span class="when">uma semana atrás</span><span class="rating" aria-label="1 estrelas">★☆☆☆☆</span></div></div>
+      <blockquote>Atendimento ruim pelo whatsapp, a entrega não é organizada,  pois informaram um determinado tempo para entrega e não foi cumprido fiquei quase duas horas aguardando, é um local que nunca mais farei pedido.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">AS</span><div><strong>Alanna Sandrine</strong><span class="when">2 meses atrás</span><span class="rating" aria-label="1 estrelas">★☆☆☆☆</span></div></div>
+      <blockquote>Pizza maravilhosa, porém atendimento deixa demais a desejar, acaba desapontando demais e acaba não dando vontade de voltar, tive diversas experiências ruins com atendimento, indo apenas pela qualidade do produto porém me lasquei todas as vezes, fui atendida com falta de educação, outra vez fomos com maior número de pessoas e nos levaram a uma mesa porém faltou cadeiras e demoraram 20 min pra trazer a cadeira que faltava, depois outro dia reservei pelo whats as 17h uma mesa para um número x de pessoas “ficou pré reservada para 21h30” cheguei no horário pontual, haviam falado que estava esvaziando uma mesa, no momento que a mesa liberou fomos em direção a ela, falaram que não era a nossa, era de outra pessoa que havia reservado e tava na fila de reservados e não tinha NENHUMA previsão de liberar a do número solicitado. Tive que no dia do meu ANIVERSÁRIO procurar outro lugar às pressas porque o que eu supostamente havia reservado, nao me atendeu!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">LR</span><div><strong>Lu Reinas</strong><span class="when">3 semanas atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Vc reconhece no sabor, qdo os produtos são de qualidade.<br>O atendimento é ótimo tbm, os garçons todos educados, super gentil.<br>Vale a pena conhecer. Super recomendo 🥰</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class=" "><th>Segunda</th><td>18:00–23:00</td></tr><tr class=" is-closed"><th>Terca</th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>18:00–23:00</td></tr><tr class=" "><th>Quinta</th><td>18:00–23:00</td></tr><tr class=" "><th>Sexta</th><td>18:00–23:00</td></tr><tr class="is-today is-closed"><th>Sabado <em>hoje</em></th><td>Fechado</td></tr><tr class=" "><th>Domingo</th><td>18:00–23:00</td></tr></tbody>
+  </table></section>
+
+
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Abre no domingo?</summary><p>Consulte os horarios atualizados na pagina.</p></details><details class="faq-item"><summary>Aceita cartao?</summary><p>Sim, e Pix.</p></details><details class="faq-item"><summary>Tem opcao vegetariana?</summary><p>Consulte o menu da semana.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 5 fotos</div>
+      <h2>Fotos publicas do Pizzaria oliveiras no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 5 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLefKaYrc2hsij3-uNxhtIkKszn5RZEpxqUj-redkzDn1MEBzEshhhEP0XvMF-ZlmtjIlFLjPrnVkrXZoWdbDt66TeDmIdVvsTmifPpc56dpkYregWfNY6HAH2My19-rSvJF8M_g30xKbz3f=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Pizzaria oliveiras — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLcjZ4YjaYrapumuj-9IMuFHLvXMkX6Xe8L87Dtx1Y9xLxz1rRd-uf69Suk5nm7gGtL1KOAs0YGkFUTOz2yNRhsAtTQWBDP5XOqhPi6TTh2K8cgeNP9ebs_qlfWcC5jSJ8mLWdnZga9p23k=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Pizzaria oliveiras — Foto de Flavia Mancuzo Gioppo no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Flavia Mancuzo Gioppo no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLeM9iE8VE94uSNUWR6a8kkQTVLDnTmfMpom1vbvN3eMc1mpT8ruBdSLUF5uIXNXJnKn7QVzhbpYM79mOTw-3o1ijwEYesStzx8AAnrMUAE2KUTWzMZXpMcpF6CWJVCOvvcvOepm8l5ldJAW=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Pizzaria oliveiras — Foto de Rosilene no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Rosilene no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLc8asojo2k0n0j-EiLvtj-v6w-btMmUun8ZRMUFX-VnN_dOG1T52EkZraTQgp2RffOFc4dW64BlfibhaCTgqcNkQ-4ykBoYMR3MrlgO053zVily9gRn6FRhN_FY40izdASdo2p-bRqtu_6S=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Pizzaria oliveiras — Foto de Rosilene no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Rosilene no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a/ACg8ocKe8XeksmdL_umYaf_BWsIC-YJ0KC4kFTbe5ySbyjWLm64RxQ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.png" alt="Pizzaria oliveiras — Foto de Daniela Pessoa no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Daniela Pessoa no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>R. Júlio Prestes, 247, Labienópolis, Garça - São Paulo, 17402-006</p>
+        <p><strong>Plus Code:</strong> Q8PX+X4 Labienópolis, Garça - SP</p>
+        <p><strong>Coordenadas:</strong> -22.2126111, -49.652237</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.2126111,-49.652237" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Pizzaria+oliveiras/@-22.21258,-49.6548,13z/data=!4m6!3m5!1s0x94bfb900465e1649:0x5c3f6ad91273a6d0!8m2!3d-22.2126111!4d-49.652237!16s%2Fg%2F11wjlrpk3h?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:14998191271">(14) 99819-1271</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5514998191271" target="_blank" rel="noopener">(14) 99819-1271</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Pizzaria</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado (hoje)</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,4</span><span class="stars">★★★★☆</span></div>
+        <p>49 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:80%"></i></span><span style="text-align:right;color:var(--g-muted)">80%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:4%"></i></span><span style="text-align:right;color:var(--g-muted)">4%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:4%"></i></span><span style="text-align:right;color:var(--g-muted)">4%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:2%"></i></span><span style="text-align:right;color:var(--g-muted)">2%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:10%"></i></span><span style="text-align:right;color:var(--g-muted)">10%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Pizzaria+oliveiras/@-22.21258,-49.6548,13z/data=!4m6!3m5!1s0x94bfb900465e1649:0x5c3f6ad91273a6d0!8m2!3d-22.2126111!4d-49.652237!16s%2Fg%2F11wjlrpk3h?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJSRZeRgC5v5QR0KZzEtlqP1w<br><strong>CID:</strong> 6647149055572158160<br><strong>Data ID:</strong> 0x94bfb900465e1649:0x5c3f6ad91273a6d0<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Pizzaria oliveiras (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 12/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Reservar mesa</h2><a href="https://wa.me/5514998191271" class="btn">Reservar mesa</a></section>
+<footer><div>© 2026 Pizzaria oliveiras — Labienópolis, Garça</div><div><a href="https://www.google.com/maps/place/Pizzaria+oliveiras/@-22.21258,-49.6548,13z/data=!4m6!3m5!1s0x94bfb900465e1649:0x5c3f6ad91273a6d0!8m2!3d-22.2126111!4d-49.652237!16s%2Fg%2F11wjlrpk3h?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Pizzaria oliveiras","telephone":"(14) 99819-1271","address":{"@type":"PostalAddress","streetAddress":"R. Júlio Prestes, 247","addressLocality":"Garça","addressRegion":"São Paulo","postalCode":"17402-006","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.4,"reviewCount":49},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.png"],"geo":{"@type":"GeoCoordinates","latitude":-22.2126111,"longitude":-49.652237},"sameAs":["https://www.google.com/maps/place/Pizzaria+oliveiras/@-22.21258,-49.6548,13z/data=!4m6!3m5!1s0x94bfb900465e1649:0x5c3f6ad91273a6d0!8m2!3d-22.2126111!4d-49.652237!16s%2Fg%2F11wjlrpk3h?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/Pizzaria+oliveiras/@-22.21258,-49.6548,13z/data=!4m6!3m5!1s0x94bfb900465e1649:0x5c3f6ad91273a6d0!8m2!3d-22.2126111!4d-49.652237!16s%2Fg%2F11wjlrpk3h?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJSRZeRgC5v5QR0KZzEtlqP1w / 6647149055572158160 / 0x94bfb900465e1649:0x5c3f6ad91273a6d0","knowsAbout":["Pizzaria"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"23:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"Rosilene"},"reviewRating":{"@type":"Rating","ratingValue":3},"reviewBody":"O ambiente é muito bonito e aconchegante, e o atendimento é muito bom. Os garçons são atenciosos.\n\nFui ao rodízio de pizza em uma quarta. As porções de queijo, cebola e batata estavam gostosas, e as pizzas eram bem recheadas e saborosas.\n\nNo meu ponto de vista, quando as bordas vinham maiores, o miolo da borda estava um pouco cru. Isso não atrapalhou o sabor do restante da pizza, mas foi algo que percebi.\n\nDas pizzas doces, experimentei uma de cada sabor. Elas demoravam bastante para passar e, quando decidi repetir apenas a de brigadeiro, ela já havia acabado antes das 22h, então não consegui repetir.\n\nNo demais, gostei da experiência e indicaria o local.","datePublished":"2026-06-18T13:08:00.709603Z"},{"@type":"Review","author":{"@type":"Person","name":"Flavia Mancuzo Gioppo"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Adorei a experiência completa. Com certeza vou voltar e super recomendo para quem quer comer uma pizza de alta qualidade em um ambiente impecável!\nEstrela da Noite: A pizza é simplesmente maravilhosa! Massa no ponto certo, recheio generoso e ingredientes de muita qualidade.\n​Atendimento: A recepção foi ótima do início ao fim. Equipe atenciosa, educada e muito ágil.O local é novíssimo, super moderno, extremamente limpo e com um ambiente muito agradável e sofisticado. Dá gosto de ficar no espaço.","datePublished":"2026-06-28T12:06:11.513236Z"},{"@type":"Review","author":{"@type":"Person","name":"Daniela Pessoa"},"reviewRating":{"@type":"Rating","ratingValue":1},"reviewBody":"Atendimento ruim pelo whatsapp, a entrega não é organizada,  pois informaram um determinado tempo para entrega e não foi cumprido fiquei quase duas horas aguardando, é um local que nunca mais farei pedido.","datePublished":"2026-11-30T01:44:36.885754Z"},{"@type":"Review","author":{"@type":"Person","name":"Alanna Sandrine"},"reviewRating":{"@type":"Rating","ratingValue":1},"reviewBody":"Pizza maravilhosa, porém atendimento deixa demais a desejar, acaba desapontando demais e acaba não dando vontade de voltar, tive diversas experiências ruins com atendimento, indo apenas pela qualidade do produto porém me lasquei todas as vezes, fui atendida com falta de educação, outra vez fomos com maior número de pessoas e nos levaram a uma mesa porém faltou cadeiras e demoraram 20 min pra trazer a cadeira que faltava, depois outro dia reservei pelo whats as 17h uma mesa para um número x de pessoas “ficou pré reservada para 21h30” cheguei no horário pontual, haviam falado que estava esvaziando uma mesa, no momento que a mesa liberou fomos em direção a ela, falaram que não era a nossa, era de outra pessoa que havia reservado e tava na fila de reservados e não tinha NENHUMA previsão de liberar a do número solicitado. Tive que no dia do meu ANIVERSÁRIO procurar outro lugar às pressas porque o que eu supostamente havia reservado, nao me atendeu!","datePublished":"2026-09-27T00:59:03.317225Z"},{"@type":"Review","author":{"@type":"Person","name":"Lu Reinas"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Vc reconhece no sabor, qdo os produtos são de qualidade.\nO atendimento é ótimo tbm, os garçons todos educados, super gentil.\nVale a pena conhecer. Super recomendo 🥰","datePublished":"2026-11-19T16:21:41.256721Z"}]}</script>
+</body>
+</html>
